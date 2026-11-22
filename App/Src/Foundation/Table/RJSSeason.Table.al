@@ -1,6 +1,7 @@
 table 50000 "RJS Season"
 {
     DataClassification = CustomerContent;
+    Caption = 'Season';
 
     fields
     {
@@ -8,74 +9,61 @@ table 50000 "RJS Season"
         {
             DataClassification = CustomerContent;
             NotBlank = true;
+            Caption = 'Code';
 
             trigger OnValidate()
-            var
-                Regex: Codeunit Regex;
-                Year: Text;
-                SeasonYear: Integer;
             begin
-                if Code = '' then
-                    Error('Code should not be blankS');
-
-                if not Regex.IsMatch(Code, '^[KRS][0-9]{2}$') then
-                    Error('Season should start with K, R, or S and last two digits of year');
-
-                if Format(Rec.Code).StartsWith('K') then
-                    Rec."Season Type" := Enum::"RJS Season Type"::Kharif
-                else if Format(Rec.Code).StartsWith('R') then
-                    Rec."Season Type" := Enum::"RJS Season Type"::Rabi
-                else if Format(Rec.Code).StartsWith('S') then
-                    Rec."Season Type" := Enum::"RJS Season Type"::Summer;
-
-                Year := '20' + CopyStr(Rec.Code, 2, 2);
-                if Evaluate(SeasonYear, Year) then
-                    Rec."Season Year" := SeasonYear;
+                ValidateSeasonCode();
             end;
         }
 
         field(2; Description; Text[100])
         {
             DataClassification = CustomerContent;
+            Caption = 'Description';
         }
 
         field(3; "Season Type"; Enum "RJS Season Type")
         {
             DataClassification = CustomerContent;
             Editable = false;
+            Caption = 'Season Type';
         }
 
         field(4; "Season Year"; Integer)
         {
             DataClassification = CustomerContent;
             Editable = false;
-
-            trigger OnValidate()
-            begin
-
-            end;
+            Caption = 'Season Year';
         }
 
         field(5; "Starting Date"; Date)
         {
             DataClassification = CustomerContent;
+            Caption = 'Starting Date';
+
+            trigger OnValidate()
+            begin
+                CheckDates();
+            end;
         }
 
         field(6; "Ending Date"; Date)
         {
             DataClassification = CustomerContent;
+            Caption = 'Ending Date';
 
             trigger OnValidate()
             begin
-                if ("Starting Date" <> 0D) and ("Ending Date" <> 0D) then
-                    if "Ending Date" < "Starting Date" then
-                        Error('Ending date must be on or after Starting Date.');
+                CheckDates();
             end;
         }
 
         field(7; Status; Enum "RJS Season Status")
         {
             DataClassification = CustomerContent;
+            Editable = false;
+            Caption = 'Status';
         }
     }
 
@@ -86,4 +74,54 @@ table 50000 "RJS Season"
             Clustered = true;
         }
     }
+
+    trigger OnInsert()
+    begin
+        ValidateSeasonCode();
+    end;
+
+    local procedure CheckDates()
+    var
+        DateAlignErr: Label 'Ending date %1 must be on or after Starting Date %2.';
+    begin
+        if (Rec."Starting Date" <> 0D) and (Rec."Ending Date" <> 0D) then
+            if Rec."Ending Date" < Rec."Starting Date" then
+                Error(DateAlignErr, Rec."Ending Date", Rec."Starting Date");
+    end;
+
+    local procedure ValidateSeasonCode()
+    var
+        Regex: Codeunit Regex;
+        Year: Text;
+        SeasonYear: Integer;
+        EmptyCodeErr: Label 'Code should not be blanks';
+        SeasonCodeErr: Label 'Entered Season %1 is wrong. Season should start with K, R, or S and last two digits of year';
+    begin
+        if Rec.Code = '' then
+            Error(EmptyCodeErr);
+
+        // Restricting to get  
+        if not Regex.IsMatch(Rec.Code, '^[KRS][0-9]{2}$') then
+            Error(SeasonCodeErr, Rec.Code);
+
+        // if Format(Rec.Code).StartsWith('K') then
+        //     Rec."Season Type" := Enum::"RJS Season Type"::Kharif
+        // else if Format(Rec.Code).StartsWith('R') then
+        //     Rec."Season Type" := Enum::"RJS Season Type"::Rabi
+        // else if Format(Rec.Code).StartsWith('S') then
+        //     Rec."Season Type" := Enum::"RJS Season Type"::Summer;
+
+        case CopyStr(Rec.Code, 1, 1) of
+            'K':
+                Rec."Season Type" := Enum::"RJS Season Type"::Kharif;
+            'R':
+                Rec."Season Type" := Enum::"RJS Season Type"::Rabi;
+            'S':
+                Rec."Season Type" := Enum::"RJS Season Type"::Summer;
+        end;
+
+        Year := '20' + CopyStr(Rec.Code, 2, 2);
+        if Evaluate(SeasonYear, Year) then
+            Rec."Season Year" := SeasonYear;
+    end;
 }

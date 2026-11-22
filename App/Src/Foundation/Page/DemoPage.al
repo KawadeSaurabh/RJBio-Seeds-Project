@@ -44,5 +44,23 @@ page 50999 "RJS project demo page"
                 }
             }
         }
+
+    }
+    actions
+    {
+        area(Processing)
+        {
+            action("Test Season")
+            {
+                trigger OnAction()
+                var
+                    SeasonCodeUnit: Codeunit "RJS Season Temp Test";
+                begin
+                    SeasonCodeUnit.Run();
+                end;
+            }
+        }
+
     }
 }
+
