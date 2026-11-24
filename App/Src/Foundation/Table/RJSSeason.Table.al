@@ -121,7 +121,7 @@ table 50000 "RJS Season"
         end;
 
         Year := '20' + CopyStr(Rec.Code, 2, 2);
-        if Evaluate(SeasonYear, Year) then
-            Rec."Season Year" := SeasonYear;
+        Evaluate(SeasonYear, Year);
+        Rec."Season Year" := SeasonYear;
     end;
 }
