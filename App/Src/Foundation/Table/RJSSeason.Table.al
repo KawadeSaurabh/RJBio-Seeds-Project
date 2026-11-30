@@ -45,6 +45,7 @@ table 50000 "RJS Season"
             trigger OnValidate()
             begin
                 CheckDates();
+                DatesOverlap();
             end;
         }
 
@@ -56,6 +57,7 @@ table 50000 "RJS Season"
             trigger OnValidate()
             begin
                 CheckDates();
+                DatesOverlap();
             end;
         }
 
@@ -124,4 +126,30 @@ table 50000 "RJS Season"
         Evaluate(SeasonYear, Year);
         Rec."Season Year" := SeasonYear;
     end;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    local procedure DatesOverlap()
+    var
+        SeasonRecord: Record "RJS Season";
+    begin
+        SeasonRecord.SetFilter(SeasonRecord."Ending Date", '>=%1', Rec."Starting Date");
+        SeasonRecord.SetFilter(SeasonRecord."Starting Date", '<=%1', Rec."Ending Date");
+
+        if SeasonRecord.FindFirst() then
+            Error('Dates are overlapping.');
+    end;
+
 }
