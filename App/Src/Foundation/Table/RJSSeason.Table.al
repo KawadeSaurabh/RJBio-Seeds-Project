@@ -127,24 +127,12 @@ table 50000 "RJS Season"
         Rec."Season Year" := SeasonYear;
     end;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     local procedure DatesOverlap()
     var
         SeasonRecord: Record "RJS Season";
     begin
+        SeasonRecord.SetFilter(SeasonRecord.Code, '<>%1', Rec.Code);
+        SeasonRecord.SetFilter(SeasonRecord."Season Type", '=%1', Rec."Season Type");
         SeasonRecord.SetFilter(SeasonRecord."Ending Date", '>=%1', Rec."Starting Date");
         SeasonRecord.SetFilter(SeasonRecord."Starting Date", '<=%1', Rec."Ending Date");
 
