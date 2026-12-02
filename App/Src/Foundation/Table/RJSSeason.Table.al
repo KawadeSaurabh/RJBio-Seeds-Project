@@ -45,7 +45,7 @@ table 50000 "RJS Season"
             trigger OnValidate()
             begin
                 CheckDates();
-                DatesOverlap();
+                CheckDatesOverlap();
             end;
         }
 
@@ -57,7 +57,7 @@ table 50000 "RJS Season"
             trigger OnValidate()
             begin
                 CheckDates();
-                DatesOverlap();
+                CheckDatesOverlap();
             end;
         }
 
@@ -127,17 +127,22 @@ table 50000 "RJS Season"
         Rec."Season Year" := SeasonYear;
     end;
 
-    local procedure DatesOverlap()
+    local procedure CheckDatesOverlap()
     var
         SeasonRecord: Record "RJS Season";
+        SeasonOverlapErr: Label 'The dates of season %1 overlap with season %2 (%3 to %4).',
+        Comment = '%1 = Current Season Code, %2 = Conflicting Season Code, %3 = Conflicting Starting Date, %4 = Conflicting Ending Date';
     begin
+        if (Rec."Starting Date" = 0D) or (Rec."Ending Date" = 0D) then
+            exit;
+
         SeasonRecord.SetFilter(SeasonRecord.Code, '<>%1', Rec.Code);
-        SeasonRecord.SetFilter(SeasonRecord."Season Type", '=%1', Rec."Season Type");
+        SeasonRecord.SetRange(SeasonRecord."Season Type", Rec."Season Type");
         SeasonRecord.SetFilter(SeasonRecord."Ending Date", '>=%1', Rec."Starting Date");
         SeasonRecord.SetFilter(SeasonRecord."Starting Date", '<=%1', Rec."Ending Date");
 
         if SeasonRecord.FindFirst() then
-            Error('Dates are overlapping.');
+            Error(SeasonOverlapErr, Rec.Code, SeasonRecord.Code, SeasonRecord."Starting Date", SeasonRecord."Ending Date");
     end;
 
 }
