@@ -80,6 +80,8 @@ table 50000 "RJS Season"
     trigger OnInsert()
     begin
         ValidateSeasonCode();
+        CheckDates();
+        CheckDatesOverlap();
     end;
 
     local procedure CheckDates()
@@ -144,5 +146,4 @@ table 50000 "RJS Season"
         if SeasonRecord.FindFirst() then
             Error(SeasonOverlapErr, Rec.Code, SeasonRecord.Code, SeasonRecord."Starting Date", SeasonRecord."Ending Date");
     end;
-
 }
