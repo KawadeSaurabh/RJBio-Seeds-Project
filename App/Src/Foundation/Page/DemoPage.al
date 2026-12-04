@@ -59,6 +59,14 @@ page 50999 "RJS project demo page"
                     SeasonCodeUnit.Run();
                 end;
             }
+            action("Close Season")
+            {
+                trigger OnAction()
+                begin
+                    Rec.CloseSeason();
+                end;
+
+            }
         }
 
     }

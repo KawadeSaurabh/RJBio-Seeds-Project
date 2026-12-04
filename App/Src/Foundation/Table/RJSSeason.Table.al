@@ -84,6 +84,14 @@ table 50000 "RJS Season"
         CheckDatesOverlap();
     end;
 
+    trigger OnRename()
+    var
+        CodeRenameErr: Label 'You cannot rename season %1 to %2 because season codes are permanent. Create season %2 as a new season, and delete %1 if it is not used yet.';
+    begin
+        if xRec.Code <> Rec.Code then
+            Error(CodeRenameErr, xRec.Code, Rec.Code);
+    end;
+
     local procedure CheckDates()
     var
         DateAlignErr: Label 'Ending date %1 must be on or after Starting Date %2.';
@@ -146,4 +154,15 @@ table 50000 "RJS Season"
         if SeasonRecord.FindFirst() then
             Error(SeasonOverlapErr, Rec.Code, SeasonRecord.Code, SeasonRecord."Starting Date", SeasonRecord."Ending Date");
     end;
+
+    procedure CloseSeason()
+    var
+        SeasonRecord: Record "RJS Season";
+    begin
+        // if SeasonRecord.Status = SeasonRecord.Status::Open then
+        //     SeasonRecord.Status := SeasonRecord.Status::Closed;
+        Message('Code is: %1', SeasonRecord.Code);
+    end;
+
+
 }
