@@ -65,10 +65,17 @@ page 50999 "RJS project demo page"
                 begin
                     Rec.CloseSeason();
                 end;
+            }
+
+            action("Open Season")
+            {
+                trigger OnAction()
+                begin
+                    Rec.OpenSeason();
+                end;
 
             }
         }
-
     }
 }
 

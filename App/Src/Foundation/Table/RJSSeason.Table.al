@@ -156,13 +156,17 @@ table 50000 "RJS Season"
     end;
 
     procedure CloseSeason()
-    var
-        SeasonRecord: Record "RJS Season";
     begin
-        // if SeasonRecord.Status = SeasonRecord.Status::Open then
-        //     SeasonRecord.Status := SeasonRecord.Status::Closed;
-        Message('Code is: %1', SeasonRecord.Code);
+        if Rec.Get(Rec.Code) then
+            if Rec.Status = Rec.Status::Open then
+                Rec.Status := Rec.Status::Closed;
+        Message('Ending Date: %1', Rec."Ending Date");
     end;
 
-
+    procedure OpenSeason()
+    begin
+        if Rec.Get(Rec.Code) then
+            if Rec.Status = Rec.Status::Closed then
+                Rec.Status := Rec.Status::Open;
+    end;
 }
