@@ -156,17 +156,27 @@ table 50000 "RJS Season"
     end;
 
     procedure CloseSeason()
+    var
+        SeasonAlreadyClosedErr: Label 'Season %1 is already closed.';
+        BlankDtErr: Label 'Both dates should be filled.';
     begin
-        if Rec.Get(Rec.Code) then
-            if Rec.Status = Rec.Status::Open then
-                Rec.Status := Rec.Status::Closed;
-        Message('Ending Date: %1', Rec."Ending Date");
+        if (Rec.Status = Rec.Status::Closed) then
+            Error(SeasonAlreadyClosedErr, Rec.Code);
+        // if ((Rec."Starting Date" = 0D) or (Rec."Ending Date" = 0D)) then
+        // Error(BlankDtErr);
+        Rec.TestField("Starting Date");
+        Rec.TestField("Ending Date");
+        Rec.Status := Rec.Status::Closed;
+        Rec.Modify(true);
     end;
 
-    procedure OpenSeason()
+    procedure ReOpenSeason()
+    var
+        SeasonOpenErr: Label 'Season %1 is already open';
     begin
-        if Rec.Get(Rec.Code) then
-            if Rec.Status = Rec.Status::Closed then
-                Rec.Status := Rec.Status::Open;
+        if Rec.Status = Rec.Status::Open then
+            Error(SeasonOpenErr, Rec.Code);
+        Rec.Status := Rec.Status::Open;
+        Rec.Modify(true);
     end;
 }
