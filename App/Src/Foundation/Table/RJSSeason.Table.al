@@ -2,6 +2,8 @@ table 50000 "RJS Season"
 {
     DataClassification = CustomerContent;
     Caption = 'Season';
+    LookupPageId = "RJS Season List";
+    DrillDownPageId = "RJS Season List";
 
     fields
     {
@@ -77,6 +79,13 @@ table 50000 "RJS Season"
         }
     }
 
+    fieldgroups
+    {
+        fieldgroup(DropDown; Code, Description)
+        {
+
+        }
+    }
     trigger OnInsert()
     begin
         ValidateSeasonCode();

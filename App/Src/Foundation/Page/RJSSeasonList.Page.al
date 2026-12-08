@@ -1,4 +1,4 @@
-page 50999 "RJS Season List"
+page 50000 "RJS Season List"
 {
     Caption = 'RJS Season List';
     PageType = List;
@@ -51,15 +51,6 @@ page 50999 "RJS Season List"
     {
         area(Processing)
         {
-            action("Test Season")
-            {
-                trigger OnAction()
-                var
-                    SeasonCodeUnit: Codeunit "RJS Season Temp Test";
-                begin
-                    SeasonCodeUnit.Run();
-                end;
-            }
             action("Close Season")
             {
                 Caption = 'Close Season';
