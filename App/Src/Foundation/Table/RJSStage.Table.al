@@ -33,6 +33,17 @@ table 50002 "RJS Stage"
         {
             Caption = 'Item Tracking Code';
             TableRelation = "Item Tracking Code";
+
+            trigger OnValidate()
+            var
+                ItemTrackingCode: Record "Item Tracking Code";
+            begin
+                if Rec."Item Tracking Code" = '' then
+                    exit;
+
+                ItemTrackingCode.Get(Rec."Item Tracking Code");
+                // ItemTrackingCode.TestField();
+            end;
         }
     }
 
@@ -45,7 +56,7 @@ table 50002 "RJS Stage"
     }
     fieldgroups
     {
-        fieldgroup(DropDown; Code, Description)
+        fieldgroup(DropDown; Code, Description, "Stage Type")
         {
 
         }

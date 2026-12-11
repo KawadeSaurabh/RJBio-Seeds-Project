@@ -2,13 +2,23 @@ enum 50002 "RJS Business Vertical"
 {
     Extensible = true;
 
-    value(0; "Field Crop")
+    value(0; " ")
+    {
+        Caption = ' ';
+    }
+
+    value(1; "Field Crop")
     {
         Caption = 'Field Crop';
     }
 
-    value(1; CLosed)
+    value(2; "Vegetable")
     {
-        Caption = 'Closed';
+        Caption = 'Vegetable';
+    }
+
+    value(3; "Bio Input")
+    {
+        Caption = 'Bio Input';
     }
 }

@@ -2,6 +2,10 @@ enum 50003 "RJS Stage Type"
 {
     Extensible = false;
 
+    value(0; " ")
+    {
+        Caption = ' ';
+    }
     value(1; Raw)
     {
         Caption = 'Raw';
