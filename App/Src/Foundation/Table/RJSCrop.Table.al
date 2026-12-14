@@ -7,7 +7,6 @@ table 50003 "RJS Crop"
         field(1; MyField; Integer)
         {
             DataClassification = ToBeClassified;
-
         }
     }
 
