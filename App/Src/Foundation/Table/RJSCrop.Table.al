@@ -4,15 +4,43 @@ table 50003 "RJS Crop"
 
     fields
     {
-        field(1; MyField; Integer)
+        field(1; Code; Code[20])
         {
-            DataClassification = ToBeClassified;
+            Caption = 'Code';
+            NotBlank = true;
+        }
+
+        field(2; Description; Text[100])
+        {
+            Caption = 'Description';
+        }
+
+        field(3; "Crop Group Code"; Code[20])
+        {
+            Caption = 'Crop Group Code';
+            TableRelation = "RJS Crop Group";
+        }
+
+        field(4; "Base Unit Of Measure"; Code[10])
+        {
+            Caption = 'Base Unit Of Measure';
+            TableRelation = "Unit of Measure";
+        }
+        field(5; "Gen.Prod.Posting Group"; Code[20])
+        {
+            Caption = 'Gen.Prod.Posting Group';
+            TableRelation = "Gen. Business Posting Group";
+        }
+
+        field(6; "Blocked"; Boolean)
+        {
+            Caption = 'Blocked';
         }
     }
 
     keys
     {
-        key(Key1; MyField)
+        key(PK; Code)
         {
             Clustered = true;
         }
@@ -20,30 +48,9 @@ table 50003 "RJS Crop"
 
     fieldgroups
     {
-        // Add changes to field groups here
+        fieldgroup(DropDown; Code, Description)
+        {
+
+        }
     }
-
-    var
-        myInt: Integer;
-
-    trigger OnInsert()
-    begin
-
-    end;
-
-    trigger OnModify()
-    begin
-
-    end;
-
-    trigger OnDelete()
-    begin
-
-    end;
-
-    trigger OnRename()
-    begin
-
-    end;
-
 }
