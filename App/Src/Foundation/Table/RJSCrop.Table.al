@@ -21,18 +21,23 @@ table 50003 "RJS Crop"
             TableRelation = "RJS Crop Group";
         }
 
-        field(4; "Base Unit Of Measure"; Code[10])
+        field(4; "Business Vertical"; Enum "RJS Business Vertical")
+        {
+            Caption = 'Business Vertical';
+        }
+
+        field(5; "Base Unit Of Measure"; Code[10])
         {
             Caption = 'Base Unit Of Measure';
             TableRelation = "Unit of Measure";
         }
-        field(5; "Gen.Prod.Posting Group"; Code[20])
+        field(6; "Gen.Prod.Posting Group"; Code[20])
         {
             Caption = 'Gen.Prod.Posting Group';
             TableRelation = "Gen. Business Posting Group";
         }
 
-        field(6; "Blocked"; Boolean)
+        field(7; "Blocked"; Boolean)
         {
             Caption = 'Blocked';
         }
